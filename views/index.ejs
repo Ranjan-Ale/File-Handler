@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <% if (files.length > 0){ %>
+        <% files.forEach(function(file){ %>
+            <div>
+                <div>
+                    <%= file %>
+                </div>
+                <a href="">Show more</a>
+                <a href="">Edit</a>
+            </div>
+            <br>
+        <% })  %>
+        
+    <% } else{%>
+        <div>no files available</div>
+   <% } %>
+</body>
+</html>
