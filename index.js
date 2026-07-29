@@ -10,6 +10,12 @@ app.get("/", function(req,res){
     })
 })
 
+app.get("/show/:filename", function(req,res){
+    fs.readFile(`./files/${req.params.filename}`,function(err, content){
+        res.render("show",{filename: req.params.filename, content:content})
+    })
+})
+
 
 app.listen(3000, ()=>{
     console.log("server is running on port 3000")
