@@ -28,6 +28,17 @@ app.post("/create",function(req,res){
     })
 })
 
+app.get("/edit/:filename",function(req,res){
+    res.render("edit", {filename: req.params.filename})
+})
+
+
+app.post("/edit", function(req, res){
+    fs.rename(`./files/${req.body.previous_filename}`,`./files/${req.body.new_filename}`,function(err){
+        res.redirect("/")
+    })
+})
+
 
 app.listen(3000, ()=>{
     console.log("server is running on port 3000")
